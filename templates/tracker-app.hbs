@@ -1,0 +1,214 @@
+<section class="mst-shell">
+  <header class="mst-header">
+    <div class="mst-title">
+      <i class="fa-solid fa-diagram-project"></i>
+      <h1>Muerte's SubSystem Tracker <span class="mst-muted">v{{mst.versions.core.version}}</span></h1>
+    </div>
+
+{{#if mst.canEdit}}
+  <div class="mst-add">
+    <label>Subsystem</label>
+    <select name="mstNewType">
+      <option value="">— Choose —</option>
+      {{#each mst.types as |t|}}
+        <option value="{{t.type}}">{{t.label}}</option>
+      {{/each}}
+    </select>
+
+    <label class="mst-tabTitleLabel">Title</label>
+    <input type="text" name="mstNewLabel" placeholder="e.g. Influence Test" />
+
+    <button type="button" class="mst-mini mst-addPlus" title="Add" data-action="mst-add-tab">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+
+    {{#if mst.hasTabPanels}}
+      <button type="button" class="mst-mini mst-ioBtn {{#unless mst.tabPanelsVisible}}mst-mutedToggle{{/unless}}"
+              title="{{#if mst.tabPanelsVisible}}Hide Add-on Panel{{else}}Show Add-on Panel{{/if}}"
+              data-action="mst-toggle-tab-panels">
+        <i class="fa-solid fa-rectangle-list"></i>
+      </button>
+    {{/if}}
+
+    {{!-- Export/Import are GM-only --}}
+    {{#if mst.isGM}}
+      <button type="button" class="mst-mini mst-ioBtn" title="Import/Export Builds" data-action="mst-io-tools">
+        <i class="fa-solid fa-box-archive"></i>
+      </button>
+      <button type="button" class="mst-mini mst-ioBtn" title="Open for Players" data-action="mst-show-to-players">
+        <i class="fa-solid fa-users-viewfinder"></i>
+      </button>
+    {{/if}}
+  </div>
+{{else}}
+  <div class="mst-add">
+  </div>
+{{/if}}
+
+  </header>
+
+  <div class="mst-main" style="--mst-nav-width:{{mst.navWidth}}px">
+    <nav class="mst-tabs" aria-label="Subsystem Bookmarks">
+      <button type="button"
+              class="mst-tab {{#if (eq mst.activeTab "home")}}active{{/if}}" data-mst-tab="home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+
+      {{#each mst.navTabs as |t|}}
+        <button type="button"
+                class="mst-tab {{#if (eq ../mst.activeTab t.tabKey)}}active{{/if}}"
+                title="{{t.safeLabel}}"
+                data-mst-tab="{{t.tabKey}}"
+                data-mst-tab-id="{{t.id}}"
+                {{#if ../mst.isGM}}draggable="true"{{/if}}>
+          <i class="fa-solid fa-bookmark"></i>
+          <span>{{t.safeLabel}}</span>
+        </button>
+      {{/each}}
+
+      {{#if mst.hasHiddenNavTabs}}
+        <details class="mst-hiddenTabs" {{#if mst.activeHiddenTab}}open{{/if}}>
+          <summary>
+            <i class="fa-solid fa-eye-slash"></i>
+            <span>Hidden</span>
+            <span class="mst-hiddenCount">{{mst.hiddenNavTabs.length}}</span>
+          </summary>
+          <div class="mst-hiddenTabList">
+            {{#each mst.hiddenNavTabs as |t|}}
+              <button type="button"
+                      class="mst-tab mst-hiddenTab {{#if (eq ../mst.activeTab t.tabKey)}}active{{/if}}"
+                      title="{{t.safeLabel}}"
+                      data-mst-tab="{{t.tabKey}}"
+                      data-mst-tab-id="{{t.id}}"
+                      {{#if ../mst.isGM}}draggable="true"{{/if}}>
+                <i class="fa-solid fa-eye-slash"></i>
+                <span>{{t.safeLabel}}</span>
+              </button>
+            {{/each}}
+          </div>
+        </details>
+      {{/if}}
+    </nav>
+
+    <div class="mst-navResize"
+         role="separator"
+         aria-label="Resize subsystem bookmark bar"
+         aria-orientation="vertical"
+         aria-valuemin="96"
+         aria-valuemax="320"
+         aria-valuenow="{{mst.navWidth}}"
+         tabindex="0"></div>
+
+  <section class="mst-body">
+    {{#if (eq mst.activeTab "home")}}
+      {{> "modules/muertes-subsystem-tracker/templates/partials/home.hbs"}}
+    {{/if}}
+
+    {{#each mst.tabs as |t|}}
+      {{#if (eq ../mst.activeTab t.tabKey)}}
+        <div class="mst-tabFrame mst-sheetFrame">
+
+        <div class="mst-tab-header">
+          <div class="mst-tab-title">
+            <div class="mst-systemLabel" aria-label="Subsystem type">
+              <i class="fa-solid fa-book"></i>
+              {{#if (eq t.type "influence")}}Influence{{/if}}
+              {{#if (eq t.type "chase")}}Chase{{/if}}
+              {{#if (eq t.type "research")}}Research{{/if}}
+              {{#if (eq t.type "infiltration")}}Infiltration{{/if}}
+              {{#if (eq t.type "victory-points")}}Victory Points{{/if}}
+              {{#if (eq t.type "reputation")}}Reputation{{/if}}
+            </div>
+          </div>
+
+          <button type="button"
+                  class="mst-iconBtn mst-tabCollapseBtn"
+                  title="{{#if t.contentCollapsed}}Expand Tab{{else}}Collapse Tab{{/if}}"
+                  aria-expanded="{{#if t.contentCollapsed}}false{{else}}true{{/if}}"
+                  data-action="mst-toggle-tab-content-collapse"
+                  data-tab-id="{{t.id}}"
+                  data-collapsed="{{#if t.contentCollapsed}}true{{else}}false{{/if}}">
+            <i class="fa-solid {{#if t.contentCollapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i>
+          </button>
+
+          {{!-- GM-only: toggle GM Information field (hidden in Player Preview) --}}
+          {{#if (and ../mst.isGM (not t.data.gmPreview))}}
+            <button type="button"
+                    class="mst-mini mst-gmInfoBtn"
+                    data-action="mst-toggle-gm-info"
+                    data-tab-id="{{t.id}}">
+              <i class="fa-solid fa-circle-info"></i> GM Information
+            </button>
+          {{/if}}
+
+{{#if ../mst.canEdit}}
+  <div class="mst-tab-controls">
+    <label>Title</label>
+    <input
+      type="text"
+      value="{{t.label}}"
+      data-action="mst-save-title"
+      data-tab-id="{{t.id}}"
+    />
+
+    {{!-- GM: Edit ↔ Player View (Research / Influence / Chase / Infiltration) --}}
+    {{#if ../mst.isGM}}
+      <button type="button"
+              class="mst-iconBtn"
+              title="{{#if t.data.gmPreview}}Edit{{else}}View as Player{{/if}}"
+              data-action="mst-toggle-gm-preview"
+              data-tab-id="{{t.id}}">
+        <i class="fa-solid fa-pen-to-square"></i>
+      </button>
+    {{/if}}
+
+    {{!-- GM: View/Hidden (tab visibility) --}}
+    {{#if ../mst.isGM}}
+      <button type="button"
+              class="mst-iconBtn mst-eye"
+              title="{{#if t.visible}}Visible to Players{{else}}Hidden from Players{{/if}}"
+              data-action="mst-toggle-tab-visible"
+              data-tab-id="{{t.id}}">
+        <i class="fa-solid {{#if t.visible}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+      </button>
+    {{/if}}
+
+    <button type="button"
+            class="danger mst-iconBtn"
+            title="Remove Tab"
+            data-action="mst-remove-tab"
+            data-tab-id="{{t.id}}">
+      <i class="fa-solid fa-trash"></i>
+    </button>
+  </div>
+{{/if}}
+        </div>
+
+        <div class="mst-tab-content">
+            {{#if (eq t.type "influence")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+            {{#if (eq t.type "chase")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+            {{#if (eq t.type "research")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+            {{#if (eq t.type "infiltration")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+            {{#if (eq t.type "victory-points")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+            {{#if (eq t.type "reputation")}}
+              {{{lookup ../mst.subsystemHtmlById t.id}}}
+            {{/if}}
+        </div>
+
+        </div>
+      {{/if}}
+    {{/each}}
+  </section>
+  </div>
+</section>

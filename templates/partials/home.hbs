@@ -1,0 +1,211 @@
+<div class="mst-homeFrame">
+  <div class="mst-homeInnerFrame">
+  <div class="mst-homeHeader">
+    <div class="mst-homeTitle">
+      <i class="fa-solid fa-diagram-project"></i>
+      <div>
+        <h2 class="mst-homeH2">Muerte's PF2e/SF2e Subsystem Tracker</h2>
+        <div class="mst-homeSub">Core Framework + Modular Subsystems</div>
+      </div>
+    </div>
+
+    <div class="mst-homeBadges">
+      <span class="mst-homeBadge"><strong>Core</strong> v{{mst.versions.core.version}}</span>
+      {{#if mst.versions.lock.minCore}}
+        <span class="mst-homeBadge mst-muted">Lock: {{mst.versions.lock.minCore}}+</span>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="mst-homeGrid">
+    <section class="mst-homeCard">
+      <h3>About</h3>
+      <p>
+        Run PF2e and SF2e subsystems with a unified tracker UI. The <strong>Core</strong> module handles shared logic, visibility,
+        chat integration, and per-user UI state. Optional <strong>subsystem modules</strong> add the dedicated systems.
+      </p>
+
+      <div class="mst-homeButtons">
+        <button type="button" class="mst-miniWide" data-action="mst-open-settings">
+          <i class="fa-solid fa-gear"></i> Module Settings
+        </button>
+      </div>
+    </section>
+
+    <section class="mst-homeCard">
+      <h3>Core Features</h3>
+      <ul class="mst-homeList">
+        <li>Unified tracker shell for multiple subsystems</li>
+        <li>GM ↔ Player visibility controls (eyes)</li>
+        <li>Per-user pane + collapse memory for players</li>
+        <li>Chat card integration with GM-only DC support</li>
+        <li>Subsystem registry + add-on rendering</li>
+        <li>Export/Import builds (GM only)</li>
+      </ul>
+    </section>
+
+    <section class="mst-homeCard mst-homeSpan2 mst-homeLegend">
+      <h3>Legend</h3>
+
+      <div class="mst-legendGrid">
+        <div class="mst-legendItem">
+          <button type="button" class="mst-mini mst-addPlus" disabled>
+            <i class="fa-solid fa-plus"></i>
+          </button>
+          <div class="mst-legendLabel">Add</div>
+        </div>
+
+        <div class="mst-legendItem">
+          <button type="button" class="mst-chatBtn" disabled>
+            <i class="fa-solid fa-comment"></i>
+          </button>
+          <div class="mst-legendLabel">Send-to-Chat</div>
+        </div>
+
+        <div class="mst-legendItem">
+          <button type="button" class="mst-iconBtn" disabled style="border:1px solid var(--mst-border-red);">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+          <div class="mst-legendLabel">Delete</div>
+        </div>
+
+        <div class="mst-legendItem">
+          <button type="button" class="mst-iconBtn mst-eye" disabled>
+            <i class="fa-solid fa-eye"></i>
+          </button>
+          <div class="mst-legendLabel">Toggle Visibility</div>
+        </div>
+
+        <div class="mst-legendItem">
+          <button type="button" class="mst-mini mst-ioBtn" disabled title="Import/Export Builds">
+            <i class="fa-solid fa-box-archive"></i>
+          </button>
+          <div class="mst-legendLabel">Import/Export Builds</div>
+        </div>
+
+        <div class="mst-legendItem">
+          <button type="button" class="mst-iconBtn" disabled>
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+          <div class="mst-legendLabel">GM Edit/View as Player</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="mst-homeCard mst-homeSpan2">
+      <h3>Created by <span class="mst-homeCreatedNameInline">Muerte</span></h3>
+      <div class="mst-homeCreated">
+        <div class="mst-homeCreatedMeta">Professional GM • PF2e/SF2e Specialist • Foundry Module Developer • USMC Veteran</div>
+        <div class="mst-homePills">
+          <a class="mst-pillBtn" href="https://startplaying.games/gm/muerte" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-dice-d20"></i> StartPlaying Profile
+          </a>
+
+          <a class="mst-pillBtn" href="https://discord.gg/e3HCrdY5XN" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-discord"></i> Discord Community
+          </a>
+          <a class="mst-pillBtn" href="https://www.patreon.com/c/Muerte0666" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-patreon"></i> Join my Patreon
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {{#if mst.isGM}}
+    <section class="mst-homeCard mst-homeSpan2 mst-homeDiagCard">
+      <div class="mst-homeCardHeader">
+        <h3>System Status + Diagnostics</h3>
+        <div class="mst-homeCardActions mst-homeDiagActions">
+          <button type="button" class="mst-miniWide mst-homeDiagBtn" data-action="mst-copy-diagnostics">
+            <i class="fa-solid fa-copy"></i> Copy Diagnostic Report
+          </button>
+          <button type="button" class="mst-miniWide mst-homeDiagBtn" data-action="mst-clear-local-write">
+            <i class="fa-solid fa-eraser"></i> Clear Local Write Marker
+          </button>
+        </div>
+      </div>
+
+      <div class="mst-homeDiagBadges">
+        <span class="mst-homeBadge {{#if mst.diagnostics.hasLockIssues}}mst-badgeBad{{else}}mst-badgeOk{{/if}}">
+          <strong>Lock Guard</strong>
+          {{#if mst.diagnostics.hasLockIssues}}Issues{{else}}Clean{{/if}}
+        </span>
+        <span class="mst-homeBadge {{#if mst.diagnostics.debugEnabled}}mst-badgeWarn{{else}}mst-badgeOk{{/if}}">
+          <strong>Debug</strong>
+          {{#if mst.diagnostics.debugEnabled}}On{{else}}Off{{/if}}
+        </span>
+        <span class="mst-homeBadge {{#if mst.diagnostics.playersCanOpen}}mst-badgeOk{{else}}mst-badgeWarn{{/if}}">
+          <strong>Players Open</strong>
+          {{#if mst.diagnostics.playersCanOpen}}Allowed{{else}}GM Only{{/if}}
+        </span>
+        <span class="mst-homeBadge {{#if mst.diagnostics.playersCanEdit}}mst-badgeWarn{{else}}mst-badgeOk{{/if}}">
+          <strong>Players Edit</strong>
+          {{#if mst.diagnostics.playersCanEdit}}Enabled{{else}}Off{{/if}}
+        </span>
+      </div>
+
+      <div class="mst-homeDiagGrid">
+        {{#if mst.diagnostics.debugEnabled}}
+        <div class="mst-homeDiagBlock">
+          <h4>Tracker Runtime</h4>
+          <div class="mst-homeDiagMeta"><strong>Active Tab:</strong> {{mst.diagnostics.activeTab}}</div>
+          <div class="mst-homeDiagMeta"><strong>Total Tabs:</strong> {{mst.diagnostics.totalTabs}}</div>
+          <div class="mst-homeDiagMeta"><strong>Visible Tabs:</strong> {{mst.diagnostics.visibleTabs}}</div>
+          <div class="mst-homeDiagMeta"><strong>Hidden Tabs:</strong> {{mst.diagnostics.hiddenTabs}}</div>
+          <div class="mst-homeDiagMeta"><strong>Rerender Suppress Window:</strong> {{mst.diagnostics.rerenderSuppressMs}} ms</div>
+          <div class="mst-homeDiagMeta"><strong>Last Local Write User:</strong> {{#if mst.diagnostics.lastWriteUserId}}{{mst.diagnostics.lastWriteUserId}}{{else}}—{{/if}}</div>
+          <div class="mst-homeDiagMeta"><strong>Last Local Write Age:</strong> {{#if mst.diagnostics.lastWriteAgeMs}}{{mst.diagnostics.lastWriteAgeMs}} ms{{else}}—{{/if}}</div>
+        </div>
+        {{/if}}
+
+        <div class="mst-homeDiagBlock">
+          <h4>Lock Guard Notes</h4>
+          {{#if mst.diagnostics.hasLockIssues}}
+            <ul class="mst-homeList mst-homeDiagList">
+              {{#each mst.diagnostics.lockIssues as |issue|}}
+                <li>{{issue}}</li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <div class="mst-homeDiagMeta">No missing or outdated MST modules detected.</div>
+          {{/if}}
+        </div>
+      </div>
+
+      <div class="mst-homeTableWrap">
+        <table class="mst-homeTable">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>ID</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Minimum</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each mst.diagnostics.statusRows as |row|}}
+              <tr class="{{#if row.enabled}}is-enabled{{else}}is-disabled{{/if}}">
+                <td><strong>{{row.label}}</strong></td>
+                <td class="mst-muted">{{row.id}}</td>
+                <td>{{#if row.version}}{{row.version}}{{else}}—{{/if}}</td>
+                <td>
+                  {{#if row.enabled}}
+                    <span class="mst-homeStatus ok"><i class="fa-solid fa-circle-check"></i> Enabled</span>
+                  {{else}}
+                    <span class="mst-homeStatus bad"><i class="fa-solid fa-circle-xmark"></i> Disabled / Missing</span>
+                  {{/if}}
+                </td>
+                <td class="mst-muted">{{#if row.min}}{{row.min}}+{{else}}—{{/if}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+    {{/if}}
+  </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="mst-dialog">
+  {{#if (eq mode "export")}}
+    <div class="mst-row">
+      <label>Scope</label>
+      <select name="mstExportScope">
+        <option value="active">Active Tab</option>
+        <option value="all">All Tabs</option>
+      </select>
+    </div>
+
+    <div class="mst-row">
+      <label style="display:flex; gap:8px; align-items:center;">
+        <input type="checkbox" name="mstIncludeActors" />
+        Include actor UUID links (GM/export)
+      </label>
+    </div>
+
+    <textarea name="mstExportJson" rows="14" style="width:100%;" placeholder="Click Generate..."></textarea>
+  {{else}}
+    <p class="mst-muted">Import an exported JSON file, or paste JSON below. Import will add new subsystem tabs.</p>
+
+    <div style="display:flex; gap:8px; align-items:center; margin:8px 0 10px;">
+      <button type="button" class="mst-mini" data-action="mst-import-browse"><i class="fas fa-folder-open"></i> Browse…</button>
+      <span class="mst-muted" data-role="mst-import-filename">No file selected</span>
+      <input type="file" name="mstImportFile" accept=".json,application/json" style="display:none;" />
+    </div>
+
+    <textarea name="mstImportJson" rows="16" style="width:100%;" placeholder="{ ... }"></textarea>
+    <label style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+      <input type="checkbox" name="mstImportIncludeActors" checked />
+      Attempt to keep actor UUID links (will clear if missing)
+    </label>
+  {{/if}}
+</div>

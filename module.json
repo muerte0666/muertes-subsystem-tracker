@@ -1,0 +1,43 @@
+{
+  "id": "muertes-subsystem-tracker",
+  "title": "MST - Subsystem Tracker (Core)",
+  "version": "14.2.3",
+  "socket": true,
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Muerte"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system"
+      },
+      {
+        "id": "sf2e",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/init.js"
+  ],
+  "styles": [
+    "styles/mst-base.css"
+  ],
+  "templates": [
+    "templates/tracker-app.hbs",
+    "templates/partials/home.hbs",
+    "templates/partials/export-import-dialog.hbs"
+  ],
+  "description": "Core module for Muerte's Subsystem Tracker suite. Provides the registry, shared API, and main tracker window for PF2e and SF2e subsystems.",
+  "url": "https://github.com/muerte0666/muertes-subsystem-tracker",
+  "manifest": "https://raw.githubusercontent.com/muerte0666/muertes-subsystem-tracker/main/manifest.json",
+  "download": "https://github.com/muerte0666/muertes-subsystem-tracker/releases/download/v14.2.3/muertes-subsystem-tracker-14.2.3.zip"
+}

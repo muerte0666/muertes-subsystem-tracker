@@ -1,0 +1,22 @@
+{
+  "product": "muertes-subsystem-tracker",
+  "version": "14.2.3",
+  "repository": "muerte0666/muertes-subsystem-tracker",
+  "zip_sha256": "f9f7c28549f16f381d86201e82d21bde844fe163637ae2831fe65487f26744a2",
+  "files": {
+    "CHANGELOG.md": "6bdd1648fdcd18214d8c3c8776d9b58f110a7cd4c906232c8bb1e5f8370c1ba8",
+    "module.json": "0dd6843720e591d2add2da2fede097747e64aa8b2ebbb60078c1f8f5dd9d229d",
+    "scripts/constants.js": "6783e01dc2dad97e08ae921fc3d581b95273ed392ecfb691196cdf44ff016c42",
+    "scripts/init.js": "2bbf850c94da33befe502ba736cddcfada06dfff0b10d530c38c0d1efa451123",
+    "scripts/registry.js": "426b6ab89add7dc975e03183d699879baa1f946e0108a8a17a7380a7d8724680",
+    "scripts/schema.js": "85589b29eeef36114c23edd074bcc389d0026f1b2bc46362b5b2ef41a309ffa1",
+    "scripts/state-store.js": "71659662e5e8970938cc63747910182caf828db49b8c676f5da546169e27eeff",
+    "scripts/tracker-app.js": "2fee1aa6a3f8bfe0856b9e804e6723efdbddd81e8bbfe2e3b78764966bbb7235",
+    "styles/mst-base.css": "c190c23d1c172c3ebd9adce789d120fd0bf23e40cde1af5eb1f98a113b24b2e7",
+    "templates/partials/export-import-dialog.hbs": "598d674c756195813703a3ea831ed301d78f9aa9a80f4ca8dd1eba37ea4745ea",
+    "templates/partials/home.hbs": "47e6f841906ba7e7354a14e0ff82d2dc1a4c263416392d3c64b0911ae8b3a6a1",
+    "templates/tracker-app.hbs": "ec5d3849daf43622f576040c5fb79dfbd3980c02667337a886bfda383bbe75f4",
+    "MMDS-INSTALL.txt": "f09994a8dfb4a2e1b6028f4f202e7f9eeb10dea17c87a03e5c0f52d845ffa4d9"
+  },
+  "publication_authorized": false
+}

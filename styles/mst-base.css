@@ -1,0 +1,950 @@
+/* MST CSS Refactor: base primitives (extracted from tracker.css) */
+
+:root{
+  --mst-border-yellow:#ff7a00;
+  --mst-border-white:#FFFFFF;
+  --mst-border-red:#d34a4a;
+  --mst-border-blue:#3b82f6;
+}
+
+/* =========================================================
+   Shell / Layout
+   ========================================================= */
+
+.mst-shell{display:flex;flex-direction:column;height:100%;min-height:0}
+
+.mst-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px}
+.mst-title{display:flex;align-items:center;gap:10px}
+.mst-title h1{margin:0;font-size:18px}
+
+.mst-add{display:flex;align-items:center;gap:8px}
+.mst-add select{width:150px}
+.mst-add input[type="text"]{width:180px}
+
+.mst-main{
+  --mst-nav-width:112px;
+  display:grid;
+  grid-template-columns:var(--mst-nav-width) 7px minmax(0,1fr);
+  min-height:0;
+  overflow:hidden;
+  flex:1 1 auto;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.mst-tabs{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  min-height:0;
+  overflow:auto;
+  padding:10px 8px 12px 10px;
+}
+.mst-navResize{
+  position:relative;
+  min-height:0;
+  cursor:col-resize;
+  touch-action:none;
+  background:rgba(255,255,255,.04);
+  border-left:1px solid rgba(255,255,255,.12);
+  border-right:1px solid rgba(0,0,0,.28);
+}
+.mst-navResize::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:2px;
+  width:2px;
+  height:38px;
+  transform:translateY(-50%);
+  border-radius:2px;
+  background:rgba(255,255,255,.28);
+}
+.mst-navResize:hover,
+.mst-navResize:focus-visible,
+.mst-main.mst-resizingNav .mst-navResize{
+  background:color-mix(in srgb,var(--mst-border-blue) 24%,transparent);
+  outline:0;
+}
+.mst-tab{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  height:30px;
+  padding:0 8px;
+  border-radius:8px;
+  line-height:1;
+  text-align:left;
+}
+.mst-tab span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mst-tab i{flex:0 0 auto}
+.mst-tab[draggable="true"]{cursor:grab}
+.mst-tab[draggable="true"]:active{cursor:grabbing}
+.mst-tab.active{outline:2px solid var(--mst-border-yellow);outline-offset:-2px}
+.mst-hiddenTabs{position:relative;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}
+.mst-hiddenTabs summary{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  height:28px;
+  padding:0 8px;
+  border:1px solid var(--color-border-light-2);
+  border-radius:8px;
+  cursor:pointer;
+  list-style:none;
+}
+.mst-hiddenTabs summary::-webkit-details-marker{display:none}
+.mst-hiddenTabs summary span:not(.mst-hiddenCount){
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mst-hiddenCount{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:18px;
+  height:18px;
+  margin-left:auto;
+  border-radius:999px;
+  background:rgba(255,255,255,.12);
+  font-size:11px;
+  line-height:1;
+}
+.mst-hiddenTabList{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mst-hiddenTab{opacity:.72}
+
+.mst-body{min-width:0;min-height:0;padding:12px;overflow:auto}
+.mst-body{container-type:inline-size;container-name:mst-content}
+.mst-mutedToggle{opacity:.55}
+.application.mst-has-external-panels,
+.window-app.mst-has-external-panels{
+  overflow:visible!important;
+}
+.mst-externalTabPanelHost{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:270px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:100;
+  pointer-events:auto;
+}
+.mst-externalTabPanelHost-left{left:-280px}
+.mst-externalTabPanelHost-right{right:-280px}
+@media (max-width:980px){
+  .mst-externalTabPanelHost{
+    position:static;
+    width:auto;
+    margin:0 12px 10px 12px;
+  }
+}
+@media (max-width:760px){
+  .mst-main{grid-template-columns:1fr}
+  .mst-tabs{
+    flex-direction:row;
+    align-items:center;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding:8px 10px;
+  }
+  .mst-navResize{display:none}
+  .mst-tab{width:auto;max-width:110px;flex:0 0 auto}
+  .mst-hiddenTabs{
+    flex:0 0 auto;
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+  }
+  .mst-hiddenTabList{
+    position:absolute;
+    z-index:5;
+    min-width:112px;
+    padding:6px;
+    border:1px solid var(--color-border-light-2);
+    border-radius:8px;
+    background:var(--window-background-color, #1f1f2a);
+  }
+}
+
+/* Subsystem header row (e.g. "Influence") */
+.mst-tab-header{
+  display:grid;
+  grid-template-columns:auto auto auto minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+
+  border:2px solid var(--mst-border-blue);
+  border-radius:10px;
+  padding:7px 8px;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.mst-tab-title{min-width:0}
+.mst-systemLabel{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  height:30px;
+  padding:0 10px;
+  border:1px solid var(--color-border-light-2);
+  border-radius:8px;
+  white-space:nowrap;
+}
+
+/* GM Information toggle button in tab header */
+.mst-gmInfoBtn{
+  white-space:nowrap;
+  height:30px;
+  padding:2px 9px;
+}
+
+/* GM Information field block (below each tab's subheader) */
+.mst-gmInfoBox{
+  margin:10px 0 12px 0;
+  border:2px solid rgba(59,130,246,.65); /* blue-ish */
+  border-radius:12px;
+  padding:10px;
+}
+.mst-gmInfoBox textarea{
+  width:100%;
+  box-sizing:border-box;
+  resize:vertical;
+  min-height:110px;
+}
+.mst-gmInfoBox.is-collapsed{display:none;}
+
+.mst-tab-controls{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  min-width:0;
+}
+.mst-tabTitleLabel{white-space:nowrap}
+.mst-tab-controls input[type="text"]{
+  flex:1 1 140px;
+  width:auto;
+  min-width:90px;
+  max-width:100%;
+}
+.mst-tabCollapseBtn{flex:0 0 auto}
+.mst-tab-content.is-collapsed{display:none}
+.mst-tab-adminContent.is-collapsed{display:none}
+
+@media (max-width:900px){
+  .mst-tab-header{
+    grid-template-columns:auto auto minmax(0,1fr);
+  }
+  .mst-tab-controls{
+    grid-column:1/-1;
+    justify-content:flex-start;
+  }
+}
+
+/* Base panel wrapper (no border; sheet frame supplies outer yellow) */
+.mst-panel{padding:10px;border:none;border-radius:10px}
+
+/* Outer yellow border (default app + subsystem frames) */
+.mst-sheetFrame{
+  border:2px solid var(--mst-border-yellow);
+  border-radius:12px;
+  padding:10px;
+}
+
+/* Home tab frame: match Simple Knowledge (gold outer + blue inner with spacing) */
+.mst-homeFrame{
+  border:2px solid var(--mst-border-yellow);
+  border-radius:12px;
+  padding:8px; /* space between outer + inner borders */
+}
+.mst-homeInnerFrame{
+  border:2px solid var(--mst-border-blue);
+  border-radius:10px;
+  padding:10px;
+}
+
+/* =========================================================
+   Shared UI helpers
+   ========================================================= */
+
+.mst-inline{display:flex;align-items:center;gap:8px}
+.mst-flexSpacer{flex:1 1 auto}
+
+.mst-muted{opacity:.7;font-size:12px;margin-left:8px}
+.mst-fullWidth{width:100%;box-sizing:border-box}
+
+.mst-mini{
+  border:1px solid var(--color-border-light-2);
+  border-radius:8px;
+  padding:2px 10px;
+  cursor:pointer;
+}
+.mst-open-tracker{
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255, 122, 0, 0.8);
+  background:linear-gradient(180deg, rgba(255, 122, 0, 0.14), rgba(255, 122, 0, 0.06));
+  color:rgba(255, 145, 32, 0.98);
+  font-weight:700;
+  cursor:pointer;
+  transition:border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.mst-open-tracker:hover{
+  border-color:rgba(59, 130, 246, 0.85);
+  background:linear-gradient(180deg, rgba(59, 130, 246, 0.24), rgba(29, 78, 216, 0.18));
+  color:rgba(224, 240, 255, 0.98);
+  box-shadow:0 0 12px rgba(59, 130, 246, 0.24);
+}
+.mst-open-tracker i{margin:0}
+.mst-journal-bottom{padding-top:8px}
+.mst-miniWide{
+  width:100%;
+  justify-content:center;
+  padding:6px 8px;
+  border-radius:8px;
+  border:1px solid var(--color-border-light-2);
+  display:inline-flex;
+  align-items:center;
+}
+
+/* Compact icon button */
+.mst-iconBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;height:32px;
+  padding:0;
+}
+.mst-iconBtn i{margin:0}
+
+/* Send-to-chat icon button (Simple Knowledge style) */
+.mst-chatBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;height:32px;
+  padding:0;
+  border-radius:6px;
+  border:1px solid var(--color-level-info);
+  background:transparent;
+  color:var(--color-level-info);
+}
+.mst-chatBtn i{margin:0}
+.mst-chatBtn:hover{
+  background:color-mix(in srgb, var(--color-level-info) 12%, transparent);
+}
+
+/* ------------------------------------------------------------
+ * Chat cards (core helpers)
+ * ------------------------------------------------------------ */
+.mst-chatCard,
+.mst-chat-card{
+  box-sizing:border-box;
+  max-width:100%;
+}
+.mst-chatCard .mst-chat-title,
+.mst-chat-card .mst-chat-title{ margin:0 0 6px 0; }
+.mst-chat-titleRow{ display:flex; gap:8px; align-items:center; margin:0 0 6px 0; }
+.mst-chat-imgWrap{ display:flex; align-items:center; justify-content:center; width:40px; height:40px; }
+.mst-chat-img{ width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid var(--color-border-light-2); }
+.mst-chat-imgFallback{ font-size:28px; opacity:.75; }
+.mst-chat-checkWrap{ display:block; }
+.mst-chat-checkWrap .mst-chat-checkRow{ margin:0 0 6px 0; }
+.mst-chat-checkWrap .mst-chat-checkRow:last-child{ margin-bottom:0; }
+.mst-chat-checkRow{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.mst-chat-checkRow > .mst-chat-roll{
+  min-width:0;
+  flex:1 1 160px;
+  justify-content:flex-start;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mst-chat-checkRow > .mst-chat-checkDesc{
+  min-width:0;
+  flex:1 1 120px;
+  overflow-wrap:anywhere;
+}
+
+/* Influence: Discovery section cards should show checks in two columns */
+.mst-chat-twoCol{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mst-chat-twoCol .mst-chat-checkRow{ margin:0; }
+.mst-chat-twoCol .mst-chat-checkRow > button{ width:100%; }
+
+
+/* Danger buttons get red border */
+button.danger,
+.mst-miniWide.danger{
+  border:1px solid var(--mst-border-red)!important;
+}
+
+/* Eye buttons */
+.mst-mini.mst-eye{padding:1px 6px}
+.mst-mini.mst-eye i{font-size:.6em;line-height:1}
+.mst-eye i.fa-eye{color:#22c55e}
+.mst-eye i.fa-eye-slash{color:#ef4444}
+.mst-eye:hover i{filter:brightness(1.1)}
+
+/* Skill/roll buttons (normalized) */
+.mst-skillBtn,
+.mst-mini.mst-skillBtn,
+.mst-miniWide.mst-skillBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:28px;
+  padding:0 10px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1;
+  border-radius:8px;
+  border:1px solid var(--color-border-light-2);
+  white-space:nowrap;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+
+  outline:1px solid rgba(255,255,255,.85);
+  outline-offset:-2px;
+}
+.mst-skillBtn i{font-size:.9em;margin-right:4px;line-height:1}
+
+/* Subtabs (Profiles) */
+.mst-subtabs{display:inline-flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mst-subtab{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--color-border-light-2);cursor:pointer}
+.mst-subtab.active{outline:1px solid var(--mst-border-yellow);outline-offset:-2px}
+.mst-subtab.mst-skillBtn.active{outline:1px solid var(--mst-border-yellow);outline-offset:-2px}
+
+.mst-noResultMsg {
+  margin-top:8px;
+  padding:8px;
+  border-radius:8px;
+  font-style:italic;
+  opacity:.75;
+}
+
+/* Profile frame */
+.mst-profileFrame{
+  border:2px solid #fff;
+  border-radius:12px;
+  padding:10px;
+
+  display:grid;
+  grid-template-columns:240px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  column-gap:8px;
+  row-gap:10px;
+
+  position:relative;
+}
+
+/* Profile header: actor | subtabs | actions */
+.mst-profileHeader{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:240px minmax(0,1fr) auto;
+  align-items:start;
+  gap:10px;
+  padding:6px 8px;
+  border:none;
+  border-radius:10px;
+}
+.mst-profileHeaderLeft,.mst-profileHeaderMid{min-width:0}
+.mst-profileHeaderActions{display:inline-flex;align-items:start;gap:6px}
+
+/* Drag handle */
+.mst-grip{margin-right:0;opacity:.75}
+.mst-actorNameWrap{cursor:grab}
+.mst-dragging{opacity:.6}
+
+.mst-profileHeader .mst-actorName{font-weight:800;font-size:18px}
+
+/* Profile columns */
+.mst-profileLeft{grid-column:1;width:240px;max-width:240px;overflow:hidden}
+.mst-profileRight{display:flex!important;min-width:0;flex-direction:column;gap:10px}
+
+/* Collapsed view (Discovery | Influence) */
+.mst-collapsedRolls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:820px){.mst-collapsedRolls{grid-template-columns:1fr}}
+.mst-collapsedBtns{display:flex;flex-direction:column;gap:6px}
+
+/* =========================================================
+   Home (Simple Knowledge-style layout)
+   ========================================================= */
+
+.mst-homeFrame{margin:0}
+
+.mst-homeHeader{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  padding:6px 6px 10px 6px;
+  border-bottom:1px solid var(--color-border-light-2);
+  margin-bottom:10px;
+}
+
+.mst-homeTitle{display:flex;align-items:center;gap:10px}
+.mst-homeH2{margin:0;font-size:18px;line-height:1.2}
+.mst-homeSub{opacity:.75;font-size:12px;margin-top:2px}
+
+.mst-homeBadges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mst-homeBadge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid var(--color-border-light-2);
+  border-radius:999px;
+  padding:2px 10px;
+  font-size:12px;
+}
+
+.mst-homeGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+@media (max-width:820px){
+  .mst-homeGrid{grid-template-columns:1fr}
+}
+
+.mst-homeCard{
+  border:1px solid var(--color-border-light-2);
+  border-radius:12px;
+  padding:10px;
+}
+
+.mst-homeCard h3{margin:0 0 8px 0;font-size:14px}
+.mst-homeCard p{margin:0 0 10px 0}
+
+.mst-homeSpan2{grid-column:1/-1}
+
+.mst-homeButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media (max-width:820px){.mst-homeButtons{grid-template-columns:1fr}}
+
+.mst-homeButtons .mst-miniWide{gap:8px;padding:4px 6px;font-size:12px}
+
+.mst-homeList{margin:0;padding-left:18px}
+.mst-homeList li{margin:4px 0}
+
+.mst-homeTableWrap{overflow:auto}
+.mst-homeTable{width:100%;border-collapse:collapse}
+.mst-homeTable th,
+.mst-homeTable td{padding:6px 8px;border-bottom:1px solid var(--color-border-light-2);vertical-align:top}
+.mst-homeTable th{text-align:left;font-size:12px;opacity:.8}
+
+.mst-homeStatus{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mst-homeStatus.ok{color:#22c55e}
+.mst-homeStatus.bad{color:#ef4444}
+
+.mst-homeCreatedName{font-weight:800;font-size:16px}
+.mst-homeCreatedNameInline{font-weight:800}
+.mst-homeCreatedMeta{margin-top:2px;opacity:.8}
+
+/* Simple Knowledge-style "Created by" pill buttons */
+.mst-homePills{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.mst-pillBtn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255, 122, 0, 0.8);
+  background:rgba(255, 122, 0, 0.08);
+  color:rgba(255, 145, 32, 0.98);
+  text-decoration:none;
+  white-space:nowrap;
+  transition:border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.mst-pillBtn i{font-size:.9em}
+
+.mst-pillBtn:hover{
+  border-color:rgba(59, 130, 246, 0.85);
+  background:linear-gradient(180deg, rgba(59, 130, 246, 0.24), rgba(29, 78, 216, 0.18));
+  color:rgba(224, 240, 255, 0.98);
+  box-shadow:0 0 12px rgba(59, 130, 246, 0.24);
+}
+
+/* Legend (Home) */
+.mst-homeLegend{border:1px solid var(--mst-border-yellow)}
+
+.mst-legendGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 14px;
+}
+@media (max-width:820px){
+  .mst-legendGrid{grid-template-columns:1fr}
+}
+
+.mst-legendItem{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.mst-legendLabel{min-width:0;opacity:.9;font-weight:700}
+
+.mst-legendItem .mst-mini,
+.mst-legendItem .mst-iconBtn,
+.mst-legendItem .mst-chatBtn,
+.mst-legendItem .mst-ioBtn{
+  width:32px;
+  height:32px;
+  min-width:32px;
+  min-height:32px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Expanded checks frame (yellow) */
+.mst-checksWrap{
+  border:2px solid var(--mst-border-yellow);
+  border-radius:12px;
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media (max-width:820px){.mst-checksWrap{grid-template-columns:1fr}}
+.mst-fieldsWrap{border:2px solid var(--mst-border-yellow);border-radius:12px;padding:10px}
+.mst-collapsedSection>strong{font-size:14px;font-weight:800}
+
+.mst-mini.mst-addPlus{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;height:36px;
+  padding:0;
+  border-radius:8px;
+  border:1px solid rgba(0,128,0,.55);
+  background:rgba(0,128,0,.18);
+}
+.mst-mini.mst-addPlus i{font-size:.9em}
+
+/* Silver Import/Export buttons (same size as Add +) */
+.mst-mini.mst-ioBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;height:36px;
+  padding:0;
+  border-radius:8px;
+  border:1px solid rgba(192,192,192,.75);
+  background:rgba(192,192,192,.14);
+}
+.mst-mini.mst-ioBtn:hover{filter:brightness(1.05)}
+.mst-mini.mst-ioBtn i{font-size:.9em}
+
+/* Legend duo (Import/Export) */
+.mst-legendDuo{display:inline-flex;gap:6px;align-items:center}
+.mst-dcTiny{width:40px;padding-left:6px;padding-right:6px}
+.mst-thresholdNumSmall{width:40px;padding:2px 6px}
+
+/* ===============================
+   Import / Export Buttons
+   Match Add (+) size + layout
+   =============================== */
+
+.mst-importBtn,
+.mst-exportBtn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  height:28px;              /* same as .mst-mini */
+  padding:0 12px;           /* slightly wider than Add */
+  border-radius:8px;
+
+  border:1px solid var(--color-border-light-2);
+  font-size:13px;
+  font-weight:600;
+
+  white-space:nowrap;
+}
+
+/* Keep alignment clean in header row */
+.mst-header .mst-importBtn,
+.mst-header .mst-exportBtn {
+  margin-left:4px;
+}
+
+/* ------------------------------------------------------------------
+   Import/Export dialog (Simple Knowledge-style)
+   ------------------------------------------------------------------ */
+
+.mst-json-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mst-json-dialog {
+  height: auto !important;
+  min-height: 0 !important;
+  resize: both;
+  overflow: auto;
+}
+
+.mst-json-dialog .window-content,
+.mst-json-dialog .dialog-content,
+.mst-json-dialog form {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.mst-json-dialog footer,
+.mst-json-dialog .form-footer,
+.mst-json-dialog .dialog-buttons {
+  margin-top: 8px !important;
+}
+
+.mst-json-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mst-json-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.mst-json-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.mst-json-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mst-json-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.mst-json-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.25);
+  color: rgba(255,255,255,0.92);
+}
+
+.mst-json-btn-export { border-color: rgba(120, 255, 120, 0.75); }
+.mst-json-btn-import { border-color: rgba(120, 170, 255, 0.85); }
+
+.mst-json-upload-btn {
+  margin-bottom: 8px;
+}
+
+.mst-json-file {
+  margin-top: 6px;
+  min-height: 16px;
+  font-size: 12px;
+  opacity: 0.8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mst-json-text {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.22);
+  padding: 10px;
+  min-height: 300px;
+  color: rgba(255,255,255,0.92);
+}
+
+.mst-json-help {
+  opacity: 0.85;
+  border-left: 4px solid rgba(255, 200, 120, 0.85);
+  padding-left: 10px;
+}
+
+
+/* =========================
+   Shared Checks Builder UI
+   (Skill/Save + Lore name)
+   ========================= */
+.mst-checkBuilder { align-items: center; gap: 6px; }
+.mst-checkBuilder {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
+  padding-right: 6px;
+}
+
+.mst-checkBuilder select,
+.mst-checkBuilder input {
+  min-width: 0;
+}
+
+.mst-checkTypeSel { width: 74px; flex: 0 0 74px; }
+.mst-checkSaveSel { width: 110px; flex: 0 0 auto; }
+
+/* The skill/save "name" selector */
+.mst-checkBuilder select[data-role="mst-skill"],
+.mst-checkBuilder select[data-role="mst-save"] {
+  flex: 0 0 160px;
+}
+
+/* the type selector */
+.mst-checkBuilder select[data-role="mst-type"] {
+  width: 74px;
+  flex: 0 0 74px;
+}
+
+.mst-checkLoreInput { flex: 0 0 120px; }
+
+/* DC fields should stay tiny and never grow */
+.mst-checkBuilder .mst-dcTiny,
+.mst-checkBuilder input[data-role="mst-dc"] {
+  width: 40px;
+  flex: 0 0 40px;
+}
+
+.mst-checkBuilder .mst-addPlus { flex: 0 0 auto; }
+/* =========================================================
+   GM Information (tab-level)
+   ========================================================= */
+.mst-gmInfoBtn{white-space:nowrap}
+.mst-gmInfoBox{margin:10px 0 14px 0}
+.mst-gmInfoBox textarea{
+  width:100%;
+  box-sizing:border-box;
+  min-height:140px;
+  resize:vertical;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(0,0,0,.25);
+}
+.mst-gmInfoBox.is-collapsed{display:none}
+
+
+/* Missing subsystem panel */
+.mst-missing-subsystem-panel {
+  border: 2px dashed #b33;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 8px 0;
+  background: rgba(180, 30, 30, 0.06);
+}
+.mst-missing-subsystem-panel h3 {
+  margin: 0 0 6px 0;
+}
+.mst-missing-subsystem-hint {
+  opacity: 0.85;
+  font-style: italic;
+  margin: 6px 0 0 0;
+}
+
+
+/* Influence complete state */
+.mst-profileFrame.is-complete{
+  border-color:#b11;
+}
+.mst-skillBtn.is-locked{
+  opacity:.55;
+}
+.mst-skillBtn.is-locked[disabled]{
+  cursor:not-allowed;
+}
+
+
+.mst-homeCardHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mst-homeCardActions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.mst-homeDiagCard{border:1px solid var(--mst-border-yellow)}
+.mst-homeDiagActions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:nowrap;
+}
+.mst-homeDiagBtn{
+  width:auto;
+  min-width:0;
+  padding:2px 6px;
+  height:24px;
+  font-size:11px;
+  line-height:1;
+  gap:6px;
+}
+.mst-homeDiagBadges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mst-badgeOk{border-color:#22c55e;color:#22c55e}
+.mst-badgeWarn{border-color:#f59e0b;color:#f59e0b}
+.mst-badgeBad{border-color:#ef4444;color:#ef4444}
+.mst-homeDiagGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media (max-width:820px){.mst-homeDiagGrid{grid-template-columns:1fr}}
+.mst-homeDiagBlock{border:1px solid var(--color-border-light-2);border-radius:10px;padding:10px;background:rgba(0,0,0,.08)}
+.mst-homeDiagBlock h4{margin:0 0 8px 0;font-size:13px}
+.mst-homeDiagMeta{margin:4px 0}
+.mst-homeDiagList{margin:0;padding-left:18px}
+
+
+/* Static subsystem label (rules buttons removed) */
+.mst-systemLabel{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:rgba(255,255,255,.04);color:inherit;font-weight:600;white-space:nowrap}
+
+
+/* Custom GM-only chat area (no Foundry reveal button) */
+.mst-chat-gmOnly{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed rgba(255,255,255,.18);
+}
+.mst-chat-gmOnlyHeader{
+  margin-bottom:4px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  opacity:.75;
+}
+
+/* Shared chat branding, independent of tracker window styling. */
+.mst-chat-brand { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+.mst-chat-version-pill {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

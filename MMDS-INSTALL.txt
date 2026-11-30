@@ -1,0 +1,3 @@
+Muerte module distribution candidate
+Install using the published manifest URL once this release is live.
+Foundry v14 only. This candidate is not published or enabled.
