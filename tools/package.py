@@ -36,6 +36,13 @@ def package(product,payload):
   if any(z.read(product+'/'+n)!=b for n,b in payload.items()):raise ValueError('ZIP payload differs')
  return binary
 
+def verify_archive(binary,product,payload):
+ with zipfile.ZipFile(io.BytesIO(binary)) as z:
+  names=[product+'/'+n for n in payload]
+  if len(z.namelist())!=len(names) or set(z.namelist())!=set(names) or z.testzip() is not None:raise ValueError('Archive inventory/CRC mismatch')
+  if any((entry.external_attr>>16)&0o170000!=0o100000 for entry in z.infolist()):raise ValueError('Archive contains a non-file entry')
+  if any(z.read(product+'/'+n)!=data for n,data in payload.items()):raise ValueError('Archive differs from validated payload')
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--out',default='dist');args=parser.parse_args()
  receipt=json.loads((ROOT/'release-files.json').read_text());payload=collect(ROOT,receipt)
@@ -43,7 +50,11 @@ def main():
  if not node:raise ValueError('Node.js required for syntax checks')
  for name,data in payload.items():
   if name.endswith(('.js','.mjs')):subprocess.run([node,'--input-type=module','--check'],input=data,check=True,capture_output=True)
- binary=package(receipt['product'],payload)
+ name=receipt['product']+'-'+receipt['version']+'.zip'
+ canonical=ROOT/'release-artifacts'/name
+ if canonical.is_symlink():raise ValueError('Linked canonical archive')
+ binary=canonical.read_bytes() if canonical.is_file() else package(receipt['product'],payload)
+ verify_archive(binary,receipt['product'],payload)
  if sha(binary)!=receipt['zip_sha256']:raise ValueError('ZIP differs from canonical staged artifact')
  output=(ROOT/args.out).resolve()
  if not output.is_relative_to(ROOT.resolve()):raise ValueError('Output outside checkout')

@@ -19,4 +19,8 @@ class FreePackageTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    root=pathlib.Path(tmp);r=self.fixture(root);m=json.loads((root/'module.json').read_bytes());m['download']='https://untrusted.invalid/file';data=json.dumps(m).encode();(root/'module.json').write_bytes(data);r['files']['module.json']=build.sha(data)
    with self.assertRaises(ValueError):build.collect(root,r)
+ def test_archive_cannot_substitute_other_payload_or_extra_entries(self):
+  original={'module.json':b'{}'};binary=build.package('muertes-test',original);build.verify_archive(binary,'muertes-test',original)
+  with self.assertRaises(ValueError):build.verify_archive(binary,'muertes-test',{'module.json':b'changed'})
+  with self.assertRaises(ValueError):build.verify_archive(binary,'muertes-test',{'module.json':b'{}','extra.txt':b'x'})
 if __name__=='__main__':unittest.main()
