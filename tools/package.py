@@ -13,6 +13,7 @@ def collect(root,receipt):
   if sha(data)!=expected:raise ValueError('Payload hash mismatch: '+name)
   payload[name]=data
  m=json.loads(payload['module.json'].decode('utf-8-sig'))
+ if 'templates' in m:raise ValueError('Unsupported top-level templates manifest field; load templates in runtime code')
  if m.get('id')!=receipt['product'] or m.get('version')!=receipt['version']:raise ValueError('Version/identity mismatch')
  if str(m.get('compatibility',{}).get('minimum','')).split('.')[0]!='14' or str(m.get('compatibility',{}).get('maximum',''))!='14':raise ValueError('Foundry v14 only required')
  repo='https://github.com/'+receipt['repository']

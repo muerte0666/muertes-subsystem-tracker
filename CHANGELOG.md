@@ -1,3 +1,7 @@
+## 14.2.4
+
+- Remove the unsupported top-level templates manifest field to eliminate Foundry package warnings. Template files and runtime loading are preserved.
+
 ## 14.2.3
 
 - Distribution packaging: Foundry v14 only; public GitHub release delivery.
