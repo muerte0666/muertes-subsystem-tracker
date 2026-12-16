@@ -1,3 +1,7 @@
+## 14.2.5 (2026-12-15)
+
+- Keep the tracker toolbar controls inside the window when the title and toolbar need separate rows.
+
 ## 14.2.4
 
 - Remove the unsupported top-level templates manifest field to eliminate Foundry package warnings. Template files and runtime loading are preserved.

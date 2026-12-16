@@ -13,13 +13,14 @@
 
 .mst-shell{display:flex;flex-direction:column;height:100%;min-height:0}
 
-.mst-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px}
-.mst-title{display:flex;align-items:center;gap:10px}
-.mst-title h1{margin:0;font-size:18px}
+.mst-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px}
+.mst-title{display:flex;min-width:0;align-items:center;gap:10px}
+.mst-title h1{margin:0;font-size:18px;overflow-wrap:anywhere}
 
-.mst-add{display:flex;align-items:center;gap:8px}
-.mst-add select{width:150px}
-.mst-add input[type="text"]{width:180px}
+.mst-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%;min-width:0}
+.mst-add select{width:150px;max-width:100%;min-width:0}
+.mst-add input[type="text"]{width:180px;max-width:100%;min-width:0}
+.mst-add button{flex:none}
 
 .mst-main{
   --mst-nav-width:112px;
